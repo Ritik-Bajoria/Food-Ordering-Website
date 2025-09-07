@@ -1,0 +1,197 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="layout.Master.cs" Inherits="OnlineFoodOrdering.layout" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><asp:ContentPlaceHolder ID="titleContent" runat="server">CuisineCloud - Eat & Repeat</asp:ContentPlaceHolder></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="./css/main.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body class="main-body">
+    <form id="form1" runat="server">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="layout-container">
+                <div class="header-logo">
+                    <a href="Default.aspx" class="logo-link">
+                        <img src="./images/favicon.png" alt="CuisineCloud" width="180">
+                        <div class="cuisinecloud-logo">
+                            <span class="logo-text">CuisineCloud</span>
+                            <span class="slogan">Eat & Repeat</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <button type="button" class="hamburger" id="menuToggle" aria-label="Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="main-nav" id="mainNav">
+                    <ul>
+                        <li><a href="Default.aspx" id="homeLink" runat="server"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="Menu.aspx" id="menuLink" runat="server"><i class="fas fa-utensils"></i> Menu</a></li>
+                        <li><a href="Notifications.aspx" id="offersLink" runat="server"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="About.aspx" id="aboutLink" runat="server"><i class="fas fa-info-circle"></i> About</a></li>
+                        
+                        <!-- Dynamic Navigation Based on Login Status -->
+                        <asp:Panel ID="pnlLoggedIn" runat="server" CssClass="logged-in-nav">
+                            <li><a href="Cart.aspx" class="cart-link">
+                                <i class="fas fa-shopping-cart"></i> My Cart
+                                <span class="cart-count" id="cartCount" runat="server">0</span></a>
+                            </li>
+                            <li class="user-dropdown">
+                                <div class="user-avatar">
+                                    <asp:Image ID="imgUserAvatar" runat="server" ImageUrl="~/images/profile.jpg" AlternateText="User" />
+                                    <span><asp:Label ID="lblUsername" runat="server" Text="User"></asp:Label></span>
+                                    <i class="fas fa-caret-down"></i>
+                                </div>
+                                <div class="user-dropdown-content">
+                                    <a href="Profile.aspx"><i class="fas fa-user-cog"></i> Manage Profile</a>
+                                    <a href="Profile.aspx#orders"><i class="fas fa-history"></i> My Orders</a>
+                                    <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click"><i class="fas fa-sign-out-alt"></i> Logout</asp:LinkButton>
+                                </div>
+                            </li>
+                        </asp:Panel>
+                        
+                        <asp:Panel ID="pnlLoggedOut" runat="server" CssClass="auth-buttons">
+                            <li><a href="Login.aspx" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                            <li><a href="Signup.aspx" class="btn-login"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                        </asp:Panel>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="layout-container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <a href="Default.aspx">
+                                <img src="./images/favicon.png" alt="CuisineCloud">
+                                <div class="cuisinecloud-logo">
+                                    <span class="logo-text">CuisineCloud</span>
+                                    <span class="slogan">Eat & Repeat</span>
+                                </div>
+                            </a>
+                        </div>
+                        <p>Delivering happiness since 2023</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="Default.aspx">Home</a></li>
+                            <li><a href="Menu.aspx">Our Menu</a></li>
+                            <li><a href="About.aspx">About Us</a></li>
+                            <li><a href="Notifications.aspx">Notifications</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <address>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Food Street, Kathmandu</p>
+                            <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                            <p><i class="fas fa-envelope"></i> contact@cuisinecloud.com</p>
+                        </address>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3>Fast Delivery</h3>
+                        <p>We deliver to your doorstep in under 30 minutes!</p>
+                        <div class="delivery-info">
+                            <div class="delivery-feature">
+                                <i class="fas fa-bolt" style="color: var(--primary);"></i>
+                                <span>Lightning fast service</span>
+                            </div>
+                            <div class="delivery-feature">
+                                <i class="fas fa-utensils" style="color: var(--primary);"></i>
+                                <span>100+ restaurant partners</span>
+                            </div>
+                            <div class="delivery-feature">
+                                <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                                <span>Contactless delivery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2023 CuisineCloud. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </form>
+
+    <asp:ContentPlaceHolder ID="scripts" runat="server"></asp:ContentPlaceHolder>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Toggle mobile menu
+            const hamburger = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    mainNav.classList.toggle('active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = this.getAttribute('aria-expanded') === 'true' || false;
+                    this.setAttribute('aria-expanded', !expanded);
+                });
+            }
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function (e) {
+                if (mainNav && hamburger && !mainNav.contains(e.target) && !hamburger.contains(e.target)) {
+                    hamburger.classList.remove('active');
+                    mainNav.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Handle user dropdown in mobile view
+            const userDropdowns = document.querySelectorAll('.user-dropdown');
+            userDropdowns.forEach(dropdown => {
+                const avatar = dropdown.querySelector('.user-avatar');
+                if (avatar) {
+                    avatar.addEventListener('click', function (e) {
+                        if (window.innerWidth <= 992) {
+                            e.preventDefault();
+                            dropdown.classList.toggle('active');
+                        }
+                    });
+                }
+            });
+
+            // Close dropdown when clicking elsewhere
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.user-dropdown')) {
+                    userDropdowns.forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
